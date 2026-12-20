@@ -1,0 +1,54 @@
+diff --git a/packages/flutter/lib/src/rendering/editable.dart b/packages/flutter/lib/src/rendering/editable.dart
+index 56dbb4fc0d9..aa94e5dbb58 100644
+--- a/packages/flutter/lib/src/rendering/editable.dart
++++ b/packages/flutter/lib/src/rendering/editable.dart
+@@ -320,7 +320,7 @@ class RenderEditable extends RenderBox
+     bool paintCursorAboveText = false,
+     Offset cursorOffset = Offset.zero,
+     this._devicePixelRatio = 1.0,
+-    ui.BoxHeightStyle selectionHeightStyle = ui.BoxHeightStyle.max,
++    ui.BoxHeightStyle selectionHeightStyle = ui.BoxHeightStyle.tight,
+     ui.BoxWidthStyle selectionWidthStyle = ui.BoxWidthStyle.tight,
+     this._enableInteractiveSelection,
+     this.floatingCursorAddedMargin = const EdgeInsets.fromLTRB(4, 4, 4, 5),
+@@ -2903,17 +2903,31 @@ class _TextHighlightPainter extends RenderEditablePainter {
+ 
+     highlightPaint.color = color;
+     final TextPainter textPainter = renderEditable._textPainter;
+-    final Set<TextBox> boxes = textPainter
+-        .getBoxesForSelection(
+-          TextSelection(baseOffset: range.start, extentOffset: range.end),
+-          boxHeightStyle: selectionHeightStyle,
+-          boxWidthStyle: selectionWidthStyle,
+-        )
+-        .toSet();
+ 
+-    for (final box in boxes) {
++    final List<ui.TextBox> boxes = textPainter.getBoxesForSelection(
++      TextSelection(baseOffset: range.start, extentOffset: range.end),
++      boxHeightStyle: ui.BoxHeightStyle.max,
++      boxWidthStyle: ui.BoxWidthStyle.tight,
++    );
++    ui.TextBox? mergedBox;
++    for (final textBox in boxes) {
++      if (mergedBox == null) {
++        mergedBox = textBox;
++      } else if (mergedBox.top != textBox.top) {
++        canvas.drawRect(
++          Rect.fromLTRB(mergedBox.left, mergedBox.top, size.width, mergedBox.bottom)
++              .shift(renderEditable._paintOffset)
++              .intersect(Rect.fromLTRB(0, 0, textPainter.width, textPainter.height)),
++          highlightPaint,
++        );
++        mergedBox = textBox;
++      } else {
++        mergedBox = TextBox.fromLTRBD(mergedBox.left, mergedBox.top, textBox.right, mergedBox.bottom, mergedBox.direction);
++      }
++    }
++    if (mergedBox != null) {
+       canvas.drawRect(
+-        box
++        mergedBox
+             .toRect()
+             .shift(renderEditable._paintOffset)
+             .intersect(Rect.fromLTWH(0, 0, textPainter.width, textPainter.height)),
