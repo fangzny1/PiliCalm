@@ -62,9 +62,9 @@
 4. 构建 APK（可传入真实构建信息显示在「关于」页）：
 
 ```bash
-flutter build apk --debug --target-platform android-arm64 --android-skip-build-dependency-validation \
-  --dart-define=pili.name=1.0.0-calm.1 \
-  --dart-define=pili.code=1 \
+flutter build apk --release --target-platform android-arm64 --android-skip-build-dependency-validation \
+  --dart-define=pili.name=1.0.0-calm.2 \
+  --dart-define=pili.code=2 \
   --dart-define=pili.time=$(date +%s) \
   --dart-define=pili.hash=$(git rev-parse --short HEAD) \
   --dart-define=pili.device=NX721J
