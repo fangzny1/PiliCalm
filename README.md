@@ -36,7 +36,7 @@
 ## 模型与真机实测指标
 
 - **基座模型**：`hfl/minirbt-h256`（单共享编码器 + 2 路独立 Sigmoid 输出头）
-- **蒸馏数据**：3,819 条（真实 B 站热门/推荐/15 分区榜/定向搜索 + 少数类对照增强），经去重防泄漏切分后为 **3,793** 条（`train=2,883 / val=455 / golden_eval=455`），由 `gemini-decision-2` Decisions API（0 output token）单请求双头校准软标签
+- **蒸馏数据**：3,819 条（真实 B 站热门/推荐/15 分区榜/定向搜索 + 少数类对照增强），经去重防泄漏切分后为 **3,793** 条（`train=2,883 / val=455 / golden_eval=455`），由 `deepseek-v4.1-flash` 单请求双头校准软标签
 - **模型体积**：`android/app/src/main/assets/calmfeed/model_int8.onnx` — **`25.94 MB`**（静态 `[1, 64]`）
 - **455 条未见黄金集评估（INT8）**：
 
