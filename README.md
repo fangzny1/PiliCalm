@@ -76,7 +76,7 @@ flutter build apk --debug --target-platform android-arm64 --android-skip-build-d
 
 - **上游项目**：[bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus)（GPL-3.0 协议）— 本项目的所有基础播放器、接口层、UI 与构建补丁均来自上游 `PiliPlus`。
 - **参考项目**：[Starfallan/PiliNara](https://github.com/Starfallan/PiliNara) — 调研期间参考了其登录与部分交互实现。
-- **端侧模型与训练管线**：`hfl/minirbt-h256` + ONNX Runtime Android + `gemini-decision-2` 辅助蒸馏。
+- **端侧模型与训练管线**：`hfl/minirbt-h256` + ONNX Runtime Android + `deepseek-v4.1-flash` 辅助蒸馏。
 
 ## License
 
