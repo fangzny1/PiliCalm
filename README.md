@@ -72,6 +72,17 @@ flutter build apk --debug --target-platform android-arm64 --android-skip-build-d
 
 ---
 
+## CalmFeed 引擎源码与基准应用（`calmfeed/`）
+
+本仓库 [`calmfeed/`](calmfeed/README.md) 目录收录了 CalmFeed 端侧过滤引擎的完整源码与基准工具（v1.0.0）：
+
+- `scripts/` `train/` `export/`：标题采集 / 去重切分 / 教师软标签打标 → `hfl/minirbt-h256` 双头蒸馏 → 固定 `[1, 64]` ONNX 导出 + INT8 量化对齐门禁
+- `runtime/`：Python / Android 推理参考实现（`CalmFeedEngine.kt`，`QNN → XNNPACK → CPU` 降级链）
+- `android_bench/`：最小 Android 基准应用 **CalmFeed Bench v1.0.0**（`com.example.calmfeedbench`，内置同一份 `model_int8.onnx` / `model_fp32.onnx`），启动即在真机上跑 INT8/FP32 × XNNPACK/CPU × 线程数的延迟矩阵
+- 下载：Release [`calmfeed-v1.0.0`](https://github.com/fangzny1/PiliCalm/releases/tag/calmfeed-v1.0.0) — `CalmFeed-v1.0.0-arm64-v8a.apk`（`82.6 MB`，debug 签名可覆盖安装）
+
+---
+
 ## 致谢与上游声明（Upstream Attribution）
 
 - **上游项目**：[bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus)（GPL-3.0 协议）— 本项目的所有基础播放器、接口层、UI 与构建补丁均来自上游 `PiliPlus`。

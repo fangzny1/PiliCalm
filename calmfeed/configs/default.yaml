@@ -1,0 +1,43 @@
+project:
+  name: CalmFeed
+  seed: 42
+  max_length: 64
+
+thresholds:
+  normal_max: 0.60      # Score < 0.60 -> 直接展示
+  fold_max: 0.85        # 0.60 <= Score <= 0.85 -> 折叠灰字提示
+  # Score > 0.85 -> 直接隐藏（可找回/标记误杀）
+  fpr_target: 0.05      # 正常新闻/客观讨论误杀率上限 5%
+
+labeling:
+  # 模糊边界区间，供人工复核重点抽检
+  uncertain_low: 0.35
+  uncertain_high: 0.65
+  dedup_similarity: 0.85
+  default_concurrency: 4
+  max_retries: 4
+  retry_base_seconds: 1.5
+  # 成本估算参考 ($ / 1M input tokens)
+  estimated_input_cost_per_million: 0.10
+  estimated_tokens_per_item: 130
+
+training:
+  model_name: hfl/minirbt-h256
+  fallback_model_name: hfl/minirbt-h288
+  epochs: 5
+  batch_size: 32
+  grad_accum_steps: 1
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  temperature: 2.0
+  alpha_kd: 0.7         # KL 散度软标签权重；(1 - alpha_kd) 为交叉熵硬标签权重
+  use_fp16: true
+
+export:
+  static_seq_len: 64
+  batch_sizes: [1, 8]
+  opset_version: 17
+  max_int8_size_mb: 40.0
+  max_f1_drop: 0.015    # INT8 相对 FP32 允许的最大 F1 下降 (1.5%)
+  max_prob_mae: 0.08
